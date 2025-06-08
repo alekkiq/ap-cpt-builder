@@ -45,7 +45,7 @@ add_action('init', function () {
     }
 
     // Build array of registered post type slugs for validation
-    $registered_cpts = [];
+    $registered_cpts = ['post', 'page', 'attachment'];
     foreach ($post_types as $pt) {
         $registered_cpts[] = sanitize_title($pt['slug']);
     }
@@ -67,6 +67,9 @@ add_action('init', function () {
         }
 
         register_taxonomy($slug, $assigned_post_types, [
+            // Basic labels — you can pass 'label' or detailed 'labels' array
+            // 'label' => 'Taxonomy Name',
+
             'labels' => [
                 'name' => $plural,
                 'singular_name' => $singular,
@@ -80,11 +83,91 @@ add_action('init', function () {
                 'new_item_name' => "New $singular Name",
                 'menu_name' => $plural,
             ],
-            'hierarchical' => $hierarchical,
+
+            // Whether taxonomy is publicly queryable and shown in admin UI
             'public' => true,
+
+            // Whether taxonomy is hierarchical (like categories) or flat (like tags)
+            'hierarchical' => false,
+
+            // Whether to show taxonomy in the admin UI
             'show_ui' => true,
-            'show_admin_column' => true,
-            'show_in_rest' => true, // Gutenberg support
+
+            // Whether to show in admin menus and where
+            // Can be boolean or string (e.g. 'edit.php?post_type=page')
+            'show_in_menu' => true,
+
+            // Whether taxonomy terms are available for selection in navigation menus
+            'show_in_nav_menus' => true,
+
+            // Whether taxonomy is available in tag clouds
+            'show_tagcloud' => true,
+
+            // Whether to display taxonomy columns in post list tables
+            'show_admin_column' => false,
+
+            // Whether to include in REST API and Gutenberg editor support
+            'show_in_rest' => false,
+
+            // REST API base route for the taxonomy
+            // 'rest_base' => 'your_taxonomy',
+
+            // REST API controller class, default is 'WP_REST_Terms_Controller'
+            // 'rest_controller_class' => 'WP_REST_Terms_Controller',
+
+            // Controls permalink slug & rewrite rules
+            'rewrite' => true,
+            // Or more detailed example:
+            // 'rewrite' => [
+            //     'slug' => 'custom-slug',
+            //     'with_front' => true,
+            //     'hierarchical' => false,
+            //     'ep_mask' => EP_NONE,
+            // ],
+
+            // Enables taxonomy query variable, or provide custom query var name
+            'query_var' => true,
+
+            // Capability mapping for taxonomy terms (manage, edit, delete, assign)
+            // See https://developer.wordpress.org/reference/functions/register_taxonomy/#capabilities
+            // 'capabilities' => [
+            //     'manage_terms' => 'manage_categories',
+            //     'edit_terms' => 'manage_categories',
+            //     'delete_terms' => 'manage_categories',
+            //     'assign_terms' => 'edit_posts',
+            // ],
+
+            // Callback function to render the meta box on post edit screen
+            // false to disable meta box
+            'meta_box_cb' => null,
+
+            // Whether taxonomy terms can have meta fields (since WP 4.4)
+            // This is controlled via separate Term Meta API, not here
+
+            // Default term for taxonomy
+            // 'default_term' => null,
+            // or array('name' => 'Default Name', 'slug' => 'default-slug', 'description' => '...'),
+
+            // Whether to show the taxonomy in quick edit
+            'show_in_quick_edit' => null,
+
+            // Whether to show the taxonomy in the post type’s column table by default
+            'show_in_admin_all_list' => true,
+
+            // Whether to show in REST API schema (true|false)
+            'show_in_rest_schema' => true,
+
+            // Whether to hide the taxonomy in the admin UI
+            'hide_from_ui' => false,
+
+            // Whether the taxonomy can be exported/imported
+            'show_in_export' => true,
+
+            // Sort terms in hierarchical taxonomies (affects wp_list_categories())
+            'sort' => false,
+
+            // Whether terms can be deleted (for UI)
+            'delete_with_user' => false,
         ]);
 
         // Register with Polylang

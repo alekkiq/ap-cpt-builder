@@ -38,16 +38,11 @@ require_once AP_CPT_BUILDER_PATH . 'inc/register-block-templates.php';
 require_once AP_CPT_BUILDER_PATH . 'acf/options-pages.php';
 
 // Set the default layout for the options page columns layout
-add_filter('get_user_option_screen_layout_toplevel_page_ap-cpt-builder', function () {
+add_filter('get_user_option_screen_layout_toplevel_page_ap-cpt-builder-post-types', function () {
     return 1; // 1-column layout
 });
-
-// Re-locate the submit / save box to the bottom of the page
-add_filter('get_user_option_meta-box-order_toplevel_page_ap-cpt-builder', function ($order) {
-    return [
-        'normal' => 'acf-group_ap_cpt_builder',  // ID of your ACF field group
-        'side'   => 'submitdiv',
-    ];
+add_filter('get_user_option_screen_layout_ap-cpt-builder_page_ap-cpt-builder-taxonomies', function () {
+    return 1; // 1-column layout
 });
 
 // Flush rewrite rules on activation/deactivation

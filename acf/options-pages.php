@@ -4,6 +4,7 @@
  *
  * @since 1.0.0
  */
+
 add_action('acf/init', function () {
     if (function_exists('acf_add_options_page')) {
         acf_add_options_page([
@@ -99,7 +100,69 @@ if (function_exists('acf_add_local_field_group')) {
                         'type' => 'text',
                         'default_value' => 'dashicons-admin-post',
                         'instructions' => 'Use Dashicons slug (e.g. dashicons-portfolio)',
-                    ]
+                    ],
+                    [
+                        'key' => 'field_custom_fields',
+                        'label' => 'Custom Fields',
+                        'name' => 'custom_fields',
+                        'type' => 'repeater',
+                        'layout' => 'row',
+                        'instructions' => '<strong>Note:</strong> These fields will be available in each of this post type\'s post\'s meta section.',
+                        'sub_fields' => [
+                            [
+                                'key' => 'field_custom_field_name',
+                                'label' => 'Field Name',
+                                'name' => 'name',
+                                'type' => 'text',
+                                'required' => 1,
+                            ],
+                            [
+                                'key' => 'field_custom_field_label',
+                                'label' => 'Label',
+                                'name' => 'label',
+                                'type' => 'text',
+                                'required' => 1,
+                            ],
+                            [
+                                'key' => 'field_custom_field_type',
+                                'label' => 'Field Type',
+                                'name' => 'type',
+                                'type' => 'select',
+                                'required' => 1,
+                                'choices' => [
+                                    'text' => 'Text',
+                                    'textarea' => 'Textarea',
+                                    'number' => 'Number',
+                                    'email' => 'Email',
+                                    'url' => 'URL',
+                                    'select' => 'Select',
+                                    'checkbox' => 'Checkbox',
+                                    'radio' => 'Radio Button',
+                                    'true_false' => 'True / False',
+                                    'image' => 'Image',
+                                    'file' => 'File',
+                                    'gallery' => 'Gallery',
+                                    'date_picker' => 'Date Picker',
+                                    'time_picker' => 'Time Picker',
+                                    'color_picker' => 'Color Picker',
+                                    'post_object' => 'Post Object',
+                                    'taxonomy' => 'Taxonomy',
+                                    'user' => 'User',
+                                    'repeater' => 'Repeater',
+                                    'flexible_content' => 'Flexible Content',
+                                    'clone' => 'Clone',
+                                ],
+                                'allow_null' => 0,
+                                'ui' => 1,
+                            ],
+                            [
+                                'key' => 'field_custom_field_instructions',
+                                'label' => 'Instructions',
+                                'name' => 'instructions',
+                                'type' => 'text',
+                            ],
+                        ],
+                    ],
                 ]
             ],
         ],
@@ -188,9 +251,10 @@ add_action('admin_notices', function () {
 
     if (!is_object($screen)
         || ($screen->id !== 'toplevel_page_ap-cpt-builder-post-types'
-        && $screen->id !== 'toplevel_page_ap-cpt-builder-taxonomies')) {
+        && $screen->id !== 'cpt-builder_page_ap-cpt-builder-taxonomies')) {
         return;
     }
+
 
     echo '<div class="notice notice-warning is-dismissible">';
     echo '<p><strong>IMPORTANT:</strong> Be sure to save your changes and/or new insertions using the <strong>Update</strong> button located in the <strong>Publish</strong> box!</p>';
