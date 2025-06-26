@@ -54,6 +54,23 @@ acf_add_local_field_group([
                     'type' => 'textarea',
                 ],
                 [
+                    'key' => 'field_ap_taxonomy_color',
+                    'label' => 'Color',
+                    'name' => 'color',
+                    'type' => 'color_picker',
+                    'instructions' => '"Theme" color of the taxonomy. This color is used in eg. post showcases on the taxonomy.',
+                ],
+                [
+                    'key' => 'field_ap_taxonomy_multilingual',
+                    'label' => 'Multilingual',
+                    'name' => 'multilingual',
+                    'type' => 'true_false',
+                    'instructions' => 'Add Polylang multilinguality to the taxonomy, meaning that the taxonomy is restricted for the language context they are created onto.',
+                    'ui' => 1,
+                    'readonly' => AP_CPT_BUILDER_POLYLANG_ACTIVE ? 0 : 1,
+                    'default_value' => AP_CPT_BUILDER_POLYLANG_ACTIVE ? 1 : 0,
+                ],
+                [
                     'key' => 'field_ap_taxonomy_hierarchical',
                     'label' => 'Hierarchical',
                     'name' => 'hierarchical',
@@ -77,16 +94,6 @@ acf_add_local_field_group([
                     'ui' => 1,
                     'default_value' => 0,
                     'instructions' => 'Whether to delete the taxonomy terms when an user is deleted.',
-                ],
-                [
-                    'key' => 'field_ap_taxonomy_multilingual',
-                    'label' => 'Multilingual',
-                    'name' => 'multilingual',
-                    'type' => 'true_false',
-                    'instructions' => 'Add Polylang multilinguality to the taxonomy, meaning that the taxonomy is restricted for the language context they are created onto.',
-                    'ui' => 1,
-                    'readonly' => AP_CPT_BUILDER_POLYLANG_ACTIVE ? 0 : 1,
-                    'default_value' => AP_CPT_BUILDER_POLYLANG_ACTIVE ? 1 : 0,
                 ],
 
                 // Tab: Assignment

@@ -43,6 +43,14 @@ acf_add_local_field_group([
                     'instructions' => '',
                 ],
                 [
+                    'key' => 'field_ap_placeholder_image',
+                    'label' => 'Placeholder Image',
+                    'name' => 'placeholder_image',
+                    'type' => 'image',
+                    'instructions' => 'This will be used in post showcases if a featured image is not set.',
+                    'preview_size' => 'medium',
+                ],
+                [
                     'key' => 'field_ap_multilingual',
                     'label' => 'Multilingual',
                     'name' => 'multilingual',
