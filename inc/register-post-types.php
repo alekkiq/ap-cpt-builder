@@ -5,7 +5,11 @@
  * @since 1.0.0
  */
 
-add_action('init', function () {
+add_action('acf/init', function () {
+   add_action('init', 'ap_register_post_types');
+});
+
+function ap_register_post_types() {
    $post_types = get_field('ap_cpt_post_types', 'option');
 
    if (!$post_types || !is_array($post_types)) {
@@ -36,12 +40,12 @@ add_action('init', function () {
            ],
            'public' => !empty($pt['public']),
            'show_ui' => !empty($pt['show_ui']),
-           // 'show_in_menu' => !empty($pt['show_in_menu']), // Not used.
+           'show_in_menu' => !empty($pt['show_in_menu']),
            'show_in_admin_bar' => !empty($pt['show_in_admin_bar']),
            'show_in_nav_menus' => !empty($pt['show_in_nav_menus']),
            'can_export' => !empty($pt['can_export']),
-           'capability_type' => $pt['capability_type'],
-           'map_meta_cap' => $pt['map_meta_cap'],
+           'capability_type' => $pt['capability_type'] ?: 'post',
+           'map_meta_cap' => !empty($pt['map_meta_cap']),
            'hierarchical' => !empty($pt['hierarchical']),
            'rewrite' => !empty($pt['rewrite']),
            'query_var' => $pt['query_var'],
@@ -99,4 +103,4 @@ add_action('init', function () {
            do_action('pll_register_post_type', $slug);
        }
    }
-});
+}

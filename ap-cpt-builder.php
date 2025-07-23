@@ -50,11 +50,11 @@ if (!defined('AP_CPT_BUILDER_POLYLANG_ACTIVE')) {
 
 
 // Autoload includes (if using a PSR-4 autoloader or manual includes)
+require_once AP_CPT_BUILDER_PATH . 'acf/options-pages.php';
 require_once AP_CPT_BUILDER_PATH . 'inc/register-post-types.php';
 require_once AP_CPT_BUILDER_PATH . 'inc/register-taxonomies.php';
 require_once AP_CPT_BUILDER_PATH . 'inc/register-meta-fields.php';
 require_once AP_CPT_BUILDER_PATH . 'inc/register-block-templates.php';
-require_once AP_CPT_BUILDER_PATH . 'acf/options-pages.php';
 
 // Flush rewrite rules on activation/deactivation
 register_activation_hook(__FILE__, function () {

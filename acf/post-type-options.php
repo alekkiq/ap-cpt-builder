@@ -101,6 +101,16 @@ acf_add_local_field_group([
                     'ui' => 1,
                 ],
                 [
+                    'key' => 'field_ap_show_in_menu',
+                    'label' => 'Show In Menu',
+                    'name' => 'show_in_menu',
+                    'type' => 'true_false',
+                    'instructions' => 'Show in WP dashboard side menu. Defaults to "Public"s value.',
+                    'required' => 0,
+                    'default_value' => 1,
+                    'ui' => 1,
+                ],
+                [
                     'key' => 'field_ap_show_in_admin_bar',
                     'label' => 'Show In Admin Bar',
                     'name' => 'show_in_admin_bar',
@@ -364,7 +374,7 @@ acf_add_local_field_group([
                     'name' => 'map_meta_cap',
                     'type' => 'true_false',
                     'required' => 0,
-                    'default_value' => 0,
+                    'default_value' => 1,
                     'ui' => 1,
                 ],
 

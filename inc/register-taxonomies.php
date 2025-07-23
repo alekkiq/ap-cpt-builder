@@ -32,7 +32,11 @@ add_filter('acf/load_field/name=post_types', function($field) {
     return $field;
 });
 
-add_action('init', function () {
+add_action('acf/init', function () {
+   add_action('init', 'ap_register_taxonomies');
+});
+
+function ap_register_taxonomies() {
     if (!function_exists('get_field')) {
         return;
     }
@@ -107,4 +111,4 @@ add_action('init', function () {
             do_action('pll_register_taxonomy', $slug);
         }
     }
-});
+}
