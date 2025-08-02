@@ -52,7 +52,7 @@ function ap_register_post_types() {
            'menu_position' => $pt['menu_position'] !== '' ? intval($pt['menu_position']) : null,
            'menu_icon' => $pt['menu_icon'],
            'supports' => $pt['supports'],
-           // 'taxonomies' => [], // Taxonomies set in taxonomy registration separately
+           'taxonomies' => (!empty($pt['taxonomies']) && is_array($pt['taxonomies'])) ? $pt['taxonomies'] : [], // Set after the registration
            'show_in_rest' => !empty($pt['show_in_rest']),
            'rest_base' => $pt['rest_base'],
            'rest_controller_class' => $pt['rest_controller_class'],

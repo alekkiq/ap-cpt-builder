@@ -5,42 +5,11 @@
  * @since 1.0.0
  */
 
-// Populate the Taxonomy field with correct post types
-add_filter('acf/load_field/name=post_types', function($field) {
-    if (!function_exists('get_field')) {
-        return $field;
-    }
-
-    $post_types = get_field('ap_cpt_post_types', 'option') ?: [];
-
-    // Default post types included
-    $choices = [
-        'post' => 'Post',
-        'page' => 'Page',
-        'attachment' => 'Attachment',
-    ];
-    foreach ($post_types as $pt) {
-        $slug = sanitize_title($pt['slug']);
-        $label = $pt['singular_label'] ?? ucfirst($slug);
-        $choices[$slug] = $label;
-    }
-
-    asort($choices);
-
-    $field['choices'] = $choices;
-
-    return $field;
-});
-
 add_action('acf/init', function () {
    add_action('init', 'ap_register_taxonomies');
 });
 
 function ap_register_taxonomies() {
-    if (!function_exists('get_field')) {
-        return;
-    }
-
     $taxonomies = get_field('ap_cpt_taxonomies', 'option');
     $post_types = get_field('ap_cpt_post_types', 'option') ?: [];
 
@@ -49,7 +18,7 @@ function ap_register_taxonomies() {
     }
 
     // Build array of registered post type slugs for validation
-    $registered_cpts = ['post', 'page', 'attachment'];
+    $registered_cpts = ['post', 'page'];
     foreach ($post_types as $pt) {
         $registered_cpts[] = sanitize_title($pt['slug']);
     }
@@ -85,6 +54,7 @@ function ap_register_taxonomies() {
                 'menu_name' => $plural,
             ],
             'public' => !empty($tax['public']),
+            'publicly_queryable' => !empty($tax['publicly_queryable']),
             'hierarchical' => !empty($tax['hierarchical']),
             'show_ui' => !empty($tax['show_ui']),
             'show_in_menu' => !empty($tax['show_in_menu']),
@@ -92,15 +62,13 @@ function ap_register_taxonomies() {
             'show_tagcloud' => !empty($tax['show_tagcloud']),
             'show_admin_column' => !empty($tax['show_admin_column']),
             'show_in_rest' => !empty($tax['show_in_rest']),
-            'rest_base' => $tax['rest_base'],
+            'rest_base' => $tax['rest_base'] ?: $slug,
             'rest_controller_class' => $tax['rest_controller_class'],
             'rewrite' => !empty($tax['rewrite']),
-            'query_var' => $tax['query_var'],
-            'meta_box_cb' => $tax['meta_box_cb'],
+            'query_var' => ($tax['query_var'] === '') ? null : $tax['query_var'],
+            'meta_box_cb' => ($tax['meta_box_cb'] === '') ? null : $tax['meta_box_cb'],
             'show_in_quick_edit' => !empty($tax['show_in_quick_edit']),
             'show_in_admin_all_list' => !empty($tax['show_in_admin_all_list']),
-            'show_in_rest_schema' => !empty($tax['show_in_rest_schema']),
-            'hide_from_ui' => !empty($tax['hide_from_ui']),
             'show_in_export' => !empty($tax['show_in_export']),
             'sort' => !empty($tax['sort']),
             'delete_with_user' => !empty($tax['delete_with_user']),
